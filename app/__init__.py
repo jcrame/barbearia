@@ -10,6 +10,10 @@ def create_app():
     app.config.from_object(Config)
     db.init_app(app)
 
+    from app import models
+    from app.comandos import registrar_comandos
+    registrar_comandos(app)
+
     @app.route("/")
     def inicio():
         return "Corte Fino no ar"
