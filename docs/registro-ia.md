@@ -1,0 +1,11 @@
+# Registro de uso da IA
+
+## Planejamento e preparação do ambiente
+
+| Item | Registro |
+|---|---|
+| Necessidade | Planejar o sistema e preparar o ambiente de desenvolvimento |
+| Uso da IA | Pedi requisitos, regras, fluxos, telas e banco; depois, os passos para criar o ambiente e o repositório |
+| Sugestão recebida | Lista de RF/RN, diagramas, escopo; Flask, venv, .gitignore e .env |
+| Decisão do aluno | o tema, o aviso de adiantamento por mensagem pronta, o limite de 12 anos e a mudança do cancelamento para o profissional. |
+| Teste | A IA sugeriu o Python 3.13 por compatibilidade com o AlwaysData; conferi com py -3.13 --version e python --version dentro do venv |
