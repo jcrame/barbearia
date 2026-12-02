@@ -8,4 +8,5 @@
 | Uso da IA | Pedi requisitos, regras, fluxos, telas e banco; depois, os passos para criar o ambiente e o repositório |
 | Sugestão recebida | Lista de RF/RN, diagramas, escopo; Flask, venv, .gitignore e .env |
 | Decisão do aluno | o tema, o aviso de adiantamento por mensagem pronta, o limite de 12 anos e a mudança do cancelamento para o profissional. |
-| Teste | A IA sugeriu o Python 3.13 por compatibilidade com o AlwaysData; conferi com py -3.13 --version e python --version dentro do venv |
+| Teste | A IA sugeriu o Python 3.13 por compatibilidade com o AlwaysData; conferi com py -3.13 --version e python --version dentro do venv 
+"Rodei python run.py e abri / e /teste-banco no navegador, que mostraram o texto e a contagem de serviços (0)".|
