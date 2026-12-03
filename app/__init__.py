@@ -35,6 +35,6 @@ def create_app():
         flash("Formulário inválido ou expirado. Tente novamente.")
         if request.path.startswith("/agendar"):
             return redirect(url_for("reserva.agendar"))
-        return redirect(url_for("auth.login"))    
+        return redirect(url_for("auth.login"))
 
     return app
