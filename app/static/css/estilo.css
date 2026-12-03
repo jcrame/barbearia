@@ -61,3 +61,12 @@ select{height:50px;padding:0 16px;border:1px solid #3A3631;border-radius:8px;bac
 .campos{display:flex;flex-direction:column;gap:18px}
 .bloco{padding:18px;border:1px dashed #5A554D;border-radius:10px;display:flex;flex-direction:column;gap:14px}
 @media(max-width:800px){.hero{flex-direction:column}.hero .poste{min-height:160px;flex:none}.hero h1{font-size:44px}.resumo{width:100%}}
+
+.filtros{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:16px 0}
+.navdia{display:flex;gap:18px;margin:8px 0 16px}
+.hora-agenda{font-family:Oswald,sans-serif;font-size:22px;width:64px}
+.situacao{font-size:14px;font-weight:600;min-width:84px}
+.status-agendado .situacao{color:var(--destaque)}
+.status-concluido .situacao{color:#7FD1A8}
+.status-falta .situacao,.status-cancelado .situacao{color:var(--suave)}
+.status-falta,.status-cancelado{opacity:.7}

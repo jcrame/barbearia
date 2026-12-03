@@ -1,15 +1,60 @@
 {% extends "base.html" %}
 {% block titulo %}Agenda – Corte Fino{% endblock %}
 {% block conteudo %}
+{% macro botao(a, acao, texto, confirmacao='') %}
+<form method="post" action="{{ url_for('agenda.mudar_status', agendamento_id=a.id, acao=acao) }}"
+      {% if confirmacao %}onsubmit="return confirm('{{ confirmacao }}')"{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="secundario">{{ texto }}</button>
+</form>
+{% endmacro %}
 <main class="pagina">
-  <h1>Agenda de hoje</h1>
+  <h1>Agenda</h1>
   {% for mensagem in get_flashed_messages() %}
     <p class="aviso" role="alert">{{ mensagem }}</p>
   {% endfor %}
-  <p>Olá, {{ nome }} ({{ perfil }}).</p>
-  {% if perfil == 'administrador' %}
-    <p><a href="{{ url_for('servicos.lista') }}">Cadastros</a></p>
-  {% endif %}
-  <a href="{{ url_for('auth.sair') }}">Sair</a>
+  <p>Olá, {{ nome }} ({{ perfil }}).
+    {% if perfil == 'administrador' %}<a href="{{ url_for('servicos.lista') }}">Cadastros</a> · {% endif %}
+    <a href="{{ url_for('auth.sair') }}">Sair</a></p>
+
+  <form method="get" class="filtros">
+    {% if perfil == 'administrador' %}
+    <label>Barbeiro
+      <select name="profissional">
+        {% for p in profissionais %}
+        <option value="{{ p.id }}" {{ 'selected' if p.id == profissional.id else '' }}>{{ p.nome }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <label>Dia
+      <input type="date" name="dia" value="{{ dia.isoformat() }}">
+    </label>
+    <button type="submit" class="secundario">Ver</button>
+  </form>
+
+  <p class="navdia">
+    <a href="{{ url_for('agenda.agenda_do_dia', dia=ontem.isoformat(), profissional=profissional.id) }}">‹ Dia anterior</a>
+    <a href="{{ url_for('agenda.agenda_do_dia', dia=hoje.isoformat(), profissional=profissional.id) }}">Hoje</a>
+    <a href="{{ url_for('agenda.agenda_do_dia', dia=amanha.isoformat(), profissional=profissional.id) }}">Próximo dia ›</a>
+  </p>
+
+  <h2>{{ profissional.nome }} · {{ dia.strftime('%d/%m/%Y') }}</h2>
+  {% for linha in linhas %}
+  {% set a = linha.a %}
+  <div class="linha status-{{ a.status }}">
+    <span class="hora-agenda">{{ a.hora_inicio.strftime('%H:%M') }}</span>
+    <span class="nome">{{ a.itens|map(attribute='servico.nome')|join(', ') }}
+      <span class="sub">{{ a.cliente.nome }} · {{ a.cliente.whatsapp }}{% if a.cliente.responsavel_nome %} · responsável: {{ a.cliente.responsavel_nome }}{% endif %}</span>
+      <span class="sub">até {{ a.hora_fim_prevista.strftime('%H:%M') }}{% if a.hora_fim_real %} · terminou às {{ a.hora_fim_real.strftime('%H:%M') }}{% endif %}</span>
+    </span>
+    <span class="situacao">{{ rotulos[a.status] }}</span>
+    {% if linha.acoes.concluir %}{{ botao(a, 'concluir', 'Concluído') }}{% endif %}
+    {% if linha.acoes.falta %}{{ botao(a, 'falta', 'Registrar falta', 'Registrar falta deste cliente?') }}{% endif %}
+    {% if linha.acoes.cancelar %}{{ botao(a, 'cancelar', 'Cancelar', 'Cancelar este agendamento?') }}{% endif %}
+  </div>
+  {% else %}
+  <p>Nenhum atendimento neste dia.</p>
+  {% endfor %}
 </main>
 {% endblock %}
