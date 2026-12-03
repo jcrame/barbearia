@@ -73,3 +73,9 @@ select{height:50px;padding:0 16px;border:1px solid #3A3631;border-radius:8px;bac
 
 .botao.peq{height:44px;padding:0 20px;font-size:15px}
 .acoes-topo{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+
+.msg{margin:0;padding:14px 18px;border-radius:14px 14px 14px 4px;background:#2A2723;font-size:16px;line-height:1.5}
+.acoes-coluna{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.acoes-coluna form{margin:0}
+
+button.hora{height:46px;background:transparent;color:var(--texto);border:1px solid #3A3631;font-weight:400;font-size:15px}

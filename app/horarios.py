@@ -48,23 +48,17 @@ def intervalo_livre(profissional, dia, inicio, fim, ignorar_id=None):
                    for oc_inicio, oc_fim in ocupacoes(profissional, dia, ignorar_id))
 
 
-def horarios_livres(profissional, dia, servicos, agora=None):
+def livres_por_duracao(profissional, dia, minutos, agora=None, ignorar_id=None):
+    """Horários de início em que cabem 'minutos' seguidos (RN02, RN03, RN07)."""
     agora = agora or datetime.now()
-
-    # RN07: dia que já passou não tem horário
-    if not servicos or dia < agora.date():
+    if minutos <= 0 or dia < agora.date():
         return []
 
-    # RN04: o profissional precisa fazer todos os serviços, e eles precisam estar ativos
-    if any(s not in profissional.servicos or not s.ativo for s in servicos):
-        return []
-
-    duracao = timedelta(minutes=duracao_total(servicos))
-
+    duracao = timedelta(minutes=minutos)
     expedientes = (HorarioTrabalho.query
                    .filter_by(profissional_id=profissional.id, dia_semana=dia.weekday())
                    .order_by(HorarioTrabalho.hora_inicio).all())
-    ocupados = ocupacoes(profissional, dia)
+    ocupados = ocupacoes(profissional, dia, ignorar_id)
 
     livres = []
     for e in expedientes:
@@ -78,3 +72,12 @@ def horarios_livres(profissional, dia, servicos, agora=None):
                 livres.append(t.time())
             t += timedelta(minutes=PASSO_MIN)
     return livres
+
+
+def horarios_livres(profissional, dia, servicos, agora=None):
+    if not servicos:
+        return []
+    # RN04: o profissional precisa fazer todos os serviços, e eles precisam estar ativos
+    if any(s not in profissional.servicos or not s.ativo for s in servicos):
+        return []
+    return livres_por_duracao(profissional, dia, duracao_total(servicos), agora)

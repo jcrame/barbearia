@@ -44,17 +44,19 @@ def profissional_da_tela():
 
 def acoes_permitidas(agendamento, agora):
     nenhuma = {"concluir": False, "falta": False, "cancelar": False,
-               "adiantar": False}
+               "adiantar": False, "remarcar": False}
     if agendamento.status == "concluido":
         return {**nenhuma, "adiantar": proposta(agendamento) is not None}
     if agendamento.status != "agendado":
         return nenhuma
     inicio = datetime.combine(agendamento.data, agendamento.hora_inicio)
+    com_antecedencia = inicio - agora >= timedelta(hours=ANTECEDENCIA_CANCELAR_HORAS)
     return {
         **nenhuma,
         "concluir": agendamento.data == agora.date() and agora >= inicio,
         "falta": agora >= inicio + timedelta(minutes=TOLERANCIA_FALTA_MIN),
-        "cancelar": inicio - agora >= timedelta(hours=ANTECEDENCIA_CANCELAR_HORAS),
+        "cancelar": com_antecedencia,
+        "remarcar": com_antecedencia,
     }
 
 

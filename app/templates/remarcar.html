@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Remarcar – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="publica">
+  <a href="{{ url_for('agenda.agenda_do_dia', dia=agendamento.data.isoformat(), profissional=agendamento.profissional_id) }}">← Voltar à agenda</a>
+  <p class="etapa">Remarcar</p>
+  <h1>Novo horário</h1>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+  <div class="duas-colunas">
+    <section>
+      <form method="get" class="filtros">
+        <label>Dia
+          <input type="date" name="dia" value="{{ dia.isoformat() }}" min="{{ hoje }}" max="{{ limite }}">
+        </label>
+        <button type="submit" class="secundario">Ver horários</button>
+      </form>
+      <p class="navdia">
+        {% if ontem %}<a href="{{ url_for('remarcar.pagina', agendamento_id=agendamento.id, dia=ontem.isoformat()) }}">‹ Dia anterior</a>{% endif %}
+        {% if amanha %}<a href="{{ url_for('remarcar.pagina', agendamento_id=agendamento.id, dia=amanha.isoformat()) }}">Próximo dia ›</a>{% endif %}
+      </p>
+      <h2>Horários de {{ dia.strftime('%d/%m/%Y') }}</h2>
+      <form method="post" action="{{ url_for('remarcar.confirmar', agendamento_id=agendamento.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="dia" value="{{ dia.isoformat() }}">
+        <div class="horas">
+          {% for h in livres %}
+          <button type="submit" name="hora" value="{{ h.strftime('%H:%M') }}" class="hora">{{ h.strftime('%H:%M') }}</button>
+          {% else %}
+          <p>Sem horários livres neste dia. Escolha outro dia.</p>
+          {% endfor %}
+        </div>
+      </form>
+    </section>
+    <aside class="resumo">
+      <h2>Agendamento atual</h2>
+      <div class="item"><span>Cliente</span><span>{{ agendamento.cliente.nome }}</span></div>
+      <div class="item"><span>Serviços</span><span>{{ nomes }}</span></div>
+      <div class="item"><span>Barbeiro</span><span>{{ agendamento.profissional.nome }}</span></div>
+      <div class="item"><span>Horário atual</span><span>{{ agendamento.data.strftime('%d/%m/%Y') }} · {{ agendamento.hora_inicio.strftime('%H:%M') }}</span></div>
+    </aside>
+  </div>
+</main>
+{% endblock %}
