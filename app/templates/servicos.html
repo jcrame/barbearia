@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastros – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="pagina">
+  <a href="{{ url_for('agenda.agenda_do_dia') }}">← Voltar à agenda</a>
+  <h1>Cadastros</h1>
+    <p class="menu">
+    <a href="{{ url_for('servicos.lista') }}">Serviços</a>
+    <a href="{{ url_for('profissionais.lista') }}">Profissionais</a>
+  </p>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+  <div class="duas-colunas">
+    <section>
+      <h2>Serviços</h2>
+      {% for s in servicos %}
+      <div class="linha {{ '' if s.ativo else 'inativo' }}">
+        <span class="nome">{{ s.nome }}</span>
+        <span>{{ s.duracao_min }} min</span>
+        <span class="preco">R$ {{ '%.2f'|format(s.preco)|replace('.', ',') }}</span>
+        <span>{{ 'Ativo' if s.ativo else 'Inativo' }}</span>
+        <a href="{{ url_for('servicos.editar', servico_id=s.id) }}">Editar</a>
+                <form method="post" action="{{ url_for('servicos.alternar', servico_id=s.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="secundario">{{ 'Inativar' if s.ativo else 'Ativar' }}</button>
+        </form>
+      </div>
+      {% else %}
+      <p>Nenhum serviço cadastrado.</p>
+      {% endfor %}
+    </section>
+        <form method="post" class="cartao"
+          action="{{ url_for('servicos.editar', servico_id=editando.id) if editando else url_for('servicos.lista') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2>{{ 'Editar serviço' if editando else 'Novo serviço' }}</h2>
+      <label>Nome do serviço
+        <input type="text" name="nome" maxlength="80" value="{{ valores.get('nome', '') }}" required>
+      </label>
+      <label>Duração (min)
+        <input type="number" name="duracao_min" min="1" max="600" value="{{ valores.get('duracao_min', '') }}" required>
+      </label>
+      <label>Preço (R$)
+        <input type="text" name="preco" inputmode="decimal" value="{{ valores.get('preco', '') }}" required>
+      </label>
+      <label>Intervalo de preparo (min)
+        <input type="number" name="intervalo_min" min="0" max="600" value="{{ valores.get('intervalo_min', 0) }}">
+      </label>
+      <button type="submit">Salvar serviço</button>
+      {% if editando %}<a href="{{ url_for('servicos.lista') }}">Cancelar</a>{% endif %}
+    </form>
+  </div>
+</main>
+{% endblock %}

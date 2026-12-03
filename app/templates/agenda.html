@@ -3,7 +3,13 @@
 {% block conteudo %}
 <main class="pagina">
   <h1>Agenda de hoje</h1>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
   <p>Olá, {{ nome }} ({{ perfil }}).</p>
+  {% if perfil == 'administrador' %}
+    <p><a href="{{ url_for('servicos.lista') }}">Cadastros</a></p>
+  {% endif %}
   <a href="{{ url_for('auth.sair') }}">Sair</a>
 </main>
 {% endblock %}

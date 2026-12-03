@@ -3,6 +3,7 @@
 {% block conteudo %}
 <main class="centro">
   <form method="post" class="cartao">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <p class="etapa">Área do profissional</p>
     <h1>Entrar</h1>
     {% for mensagem in get_flashed_messages() %}

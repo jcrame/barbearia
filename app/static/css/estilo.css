@@ -11,3 +11,21 @@ button{height:52px;border:0;border-radius:8px;background:var(--destaque);color:#
 .erro{margin:0;padding:12px 14px;border-radius:8px;background:#3A1D1D;color:#F4B4B4;font-size:15px}
 .pagina{padding:40px 56px}
 a{color:var(--destaque)}
+
+.aviso{margin:12px 0;padding:12px 14px;border-radius:8px;background:#2A2723;color:var(--texto);font-size:15px}
+.duas-colunas{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.duas-colunas section{flex:1;min-width:320px}
+.duas-colunas .cartao{flex:none}
+.linha{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:8px;border:1px solid var(--borda);border-radius:10px;background:var(--superficie)}
+.linha .nome{flex:1;font-weight:600}
+.linha .preco{color:var(--destaque)}
+.linha.inativo{opacity:.6}
+.linha form{margin:0}
+button.secundario{height:40px;padding:0 14px;background:transparent;color:var(--texto);border:1px solid #3A3631}
+
+select{height:50px;padding:0 16px;border:1px solid #3A3631;border-radius:8px;background:var(--superficie);color:var(--texto);font-size:16px}
+.menu{display:flex;gap:20px;margin:8px 0 16px}
+.opcoes{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--borda);border-radius:8px;font-size:14px;color:var(--suave)}
+.opcao{flex-direction:row;align-items:center;gap:10px;color:var(--texto);font-size:15px}
+.opcao input{width:18px;height:18px}
+.linha .sub{display:block;font-size:13px;font-weight:400;color:var(--suave)}

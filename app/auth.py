@@ -1,5 +1,6 @@
 from functools import wraps
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash
+from app import db
 from app.models import Profissional
 
 bp = Blueprint("auth", __name__)
@@ -8,8 +9,23 @@ bp = Blueprint("auth", __name__)
 def login_obrigatorio(funcao):
     @wraps(funcao)
     def protegida(*args, **kwargs):
-        if "profissional_id" not in session:
+        profissional_id = session.get("profissional_id")
+        profissional = db.session.get(Profissional, profissional_id) if profissional_id else None
+        if profissional is None or not profissional.ativo:
+            session.clear()
             return redirect(url_for("auth.login"))
+        session["perfil"] = profissional.perfil
+        session["nome"] = profissional.nome
+        return funcao(*args, **kwargs)
+    return protegida
+
+
+def somente_admin(funcao):
+    @wraps(funcao)
+    def protegida(*args, **kwargs):
+        if session.get("perfil") != "administrador":
+            flash("Você não tem permissão para acessar esta área.")
+            return redirect(url_for("agenda.agenda_do_dia"))
         return funcao(*args, **kwargs)
     return protegida
 

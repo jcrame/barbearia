@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block titulo %}Profissionais – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="pagina">
+  <a href="{{ url_for('agenda.agenda_do_dia') }}">← Voltar à agenda</a>
+  <h1>Cadastros</h1>
+  <p class="menu">
+    <a href="{{ url_for('servicos.lista') }}">Serviços</a>
+    <a href="{{ url_for('profissionais.lista') }}">Profissionais</a>
+  </p>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+  <div class="duas-colunas">
+    <section>
+      <h2>Profissionais</h2>
+      {% for p in profissionais %}
+      <div class="linha {{ '' if p.ativo else 'inativo' }}">
+        <span class="nome">{{ p.nome }}
+          <span class="sub">{{ p.email }} · {{ p.perfil }}</span>
+          <span class="sub">{{ p.servicos|map(attribute='nome')|join(', ') or 'Nenhum serviço' }}</span>
+        </span>
+        <span>{{ 'Ativo' if p.ativo else 'Inativo' }}</span>
+        <a href="{{ url_for('profissionais.editar', profissional_id=p.id) }}">Editar</a>
+        <form method="post" action="{{ url_for('profissionais.alternar', profissional_id=p.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="secundario">{{ 'Inativar' if p.ativo else 'Ativar' }}</button>
+        </form>
+      </div>
+      {% else %}
+      <p>Nenhum profissional cadastrado.</p>
+      {% endfor %}
+    </section>
+    <form method="post" class="cartao"
+          action="{{ url_for('profissionais.editar', profissional_id=editando.id) if editando else url_for('profissionais.lista') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2>{{ 'Editar profissional' if editando else 'Novo profissional' }}</h2>
+      <label>Nome
+        <input type="text" name="nome" maxlength="100" value="{{ valores.get('nome', '') }}" required>
+      </label>
+      <label>E-mail
+        <input type="email" name="email" maxlength="120" value="{{ valores.get('email', '') }}" autocomplete="off" required>
+      </label>
+      <label>{{ 'Nova senha (deixe em branco para manter)' if editando else 'Senha (mínimo 8 caracteres)' }}
+        <input type="password" name="senha" autocomplete="new-password" {{ '' if editando else 'required' }}>
+      </label>
+      <label>Perfil
+        <select name="perfil">
+          <option value="profissional" {{ 'selected' if valores.get('perfil', 'profissional') == 'profissional' else '' }}>Profissional</option>
+          <option value="administrador" {{ 'selected' if valores.get('perfil') == 'administrador' else '' }}>Administrador</option>
+        </select>
+      </label>
+      <div class="opcoes">
+        <span>Serviços que realiza</span>
+        {% for s in servicos %}
+        <label class="opcao">
+          <input type="checkbox" name="servicos" value="{{ s.id }}" {{ 'checked' if s.id in marcados else '' }}>
+          {{ s.nome }}
+        </label>
+        {% else %}
+        <span>Cadastre serviços primeiro.</span>
+        {% endfor %}
+      </div>
+      <button type="submit">Salvar profissional</button>
+      {% if editando %}<a href="{{ url_for('profissionais.lista') }}">Cancelar</a>{% endif %}
+    </form>
+  </div>
+</main>
+{% endblock %}
