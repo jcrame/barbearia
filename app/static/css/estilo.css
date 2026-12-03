@@ -79,3 +79,6 @@ select{height:50px;padding:0 16px;border:1px solid #3A3631;border-radius:8px;bac
 .acoes-coluna form{margin:0}
 
 button.hora{height:46px;background:transparent;color:var(--texto);border:1px solid #3A3631;font-weight:400;font-size:15px}
+
+.horas-radio{display:flex;flex-wrap:wrap;gap:10px}
+.horas-radio .opcao{flex-direction:row;align-items:center;gap:8px;padding:10px 16px;border:1px solid #3A3631;border-radius:8px}

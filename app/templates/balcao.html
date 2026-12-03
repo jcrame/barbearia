@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block titulo %}Novo agendamento – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="pagina">
+  <a href="{{ url_for('agenda.agenda_do_dia', dia=dia.isoformat(), profissional=profissional.id) }}">← Voltar à agenda</a>
+  <h1>Novo agendamento (balcão)</h1>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+
+  {% if profissionais %}
+  <form method="get" class="filtros">
+    <input type="hidden" name="dia" value="{{ dia.isoformat() }}">
+    <label>Barbeiro
+      <select name="profissional" onchange="this.form.submit()">
+        {% for p in profissionais %}
+        <option value="{{ p.id }}" {{ 'selected' if p.id == profissional.id else '' }}>{{ p.nome }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+  {% else %}
+  <p>Barbeiro: <strong>{{ profissional.nome }}</strong></p>
+  {% endif %}
+
+  <form method="get" class="bloco">
+    <input type="hidden" name="profissional" value="{{ profissional.id }}">
+    <span class="etapa">1. Serviços e dia</span>
+    {% for s in disponiveis %}
+    <label class="escolha">
+      <input type="checkbox" name="servicos" value="{{ s.id }}" {{ 'checked' if s.id in marcados else '' }}>
+      <span class="nome">{{ s.nome }} <span class="sub">· {{ s.duracao_min }} min</span></span>
+      <span class="preco">R$ {{ '%.2f'|format(s.preco)|replace('.', ',') }}</span>
+    </label>
+    {% else %}
+    <p>Este profissional não tem serviços ativos. Cadastre em Profissionais.</p>
+    {% endfor %}
+    <label>Dia
+      <input type="date" name="dia" value="{{ dia.isoformat() }}" min="{{ hoje }}" max="{{ limite }}" required>
+    </label>
+    <button type="submit" class="secundario">Ver horários</button>
+  </form>
+
+  {% if servicos %}
+  <form method="post" action="{{ url_for('balcao.salvar') }}" class="campos">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="profissional" value="{{ profissional.id }}">
+    <input type="hidden" name="dia" value="{{ dia.isoformat() }}">
+    {% for s in servicos %}<input type="hidden" name="servicos" value="{{ s.id }}">{% endfor %}
+    <h2>2. Horário de {{ dia.strftime('%d/%m/%Y') }}</h2>
+    <div class="horas-radio">
+      {% for h in livres %}
+      <label class="opcao"><input type="radio" name="hora" value="{{ h.strftime('%H:%M') }}" {{ 'checked' if valores.get('hora') == h.strftime('%H:%M') else '' }} required> {{ h.strftime('%H:%M') }}</label>
+      {% else %}
+      <p>Sem horários livres neste dia. Escolha outro dia.</p>
+      {% endfor %}
+    </div>
+    {% if livres %}
+    <h2>3. Dados do cliente</h2>
+    <label>Nome completo
+      <input type="text" name="nome" maxlength="100" value="{{ valores.get('nome', '') }}" required>
+    </label>
+    <label>WhatsApp com DDD
+      <input type="tel" name="whatsapp" inputmode="numeric" placeholder="(49) 90000-0000" value="{{ valores.get('whatsapp', '') }}" required>
+    </label>
+    <label>Data de nascimento
+      <input type="date" name="data_nascimento" max="{{ hoje }}" value="{{ valores.get('data_nascimento', '') }}" required>
+    </label>
+    <div class="bloco">
+      <span class="etapa">Responsável (obrigatório só para menores de 12 anos)</span>
+      <label>Nome do responsável
+        <input type="text" name="responsavel_nome" maxlength="100" value="{{ valores.get('responsavel_nome', '') }}">
+      </label>
+      <label>WhatsApp do responsável
+        <input type="tel" name="responsavel_whatsapp" inputmode="numeric" placeholder="(49) 90000-0000" value="{{ valores.get('responsavel_whatsapp', '') }}">
+      </label>
+    </div>
+    <button type="submit">Salvar agendamento</button>
+    {% endif %}
+  </form>
+  {% endif %}
+</main>
+{% endblock %}

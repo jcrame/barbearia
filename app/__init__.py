@@ -14,7 +14,7 @@ def create_app():
     csrf.init_app(app)
 
     from app import (models, auth, agenda, servicos, profissionais,
-                     disponibilidade, reserva, adiantamento, remarcar)
+                     disponibilidade, reserva, adiantamento, remarcar, balcao)
     from app.comandos import registrar_comandos
     registrar_comandos(app)
     app.register_blueprint(reserva.bp)
@@ -25,6 +25,7 @@ def create_app():
     app.register_blueprint(disponibilidade.bp)
     app.register_blueprint(adiantamento.bp)
     app.register_blueprint(remarcar.bp)
+    app.register_blueprint(balcao.bp)
 
     @app.errorhandler(CSRFError)
     def csrf_invalido(erro):

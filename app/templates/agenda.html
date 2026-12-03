@@ -15,6 +15,7 @@
   {% endfor %}
   <p>Olá, {{ nome }} ({{ perfil }}).
     {% if perfil == 'administrador' %}<a href="{{ url_for('servicos.lista') }}">Cadastros</a> · {% endif %}
+        <a class="botao peq" href="{{ url_for('balcao.pagina', profissional=profissional.id, dia=dia.isoformat()) }}">Novo agendamento (balcão)</a>
     <a href="{{ url_for('auth.sair') }}">Sair</a></p>
 
   <form method="get" class="filtros">
