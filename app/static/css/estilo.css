@@ -70,3 +70,6 @@ select{height:50px;padding:0 16px;border:1px solid #3A3631;border-radius:8px;bac
 .status-concluido .situacao{color:#7FD1A8}
 .status-falta .situacao,.status-cancelado .situacao{color:var(--suave)}
 .status-falta,.status-cancelado{opacity:.7}
+
+.botao.peq{height:44px;padding:0 20px;font-size:15px}
+.acoes-topo{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
