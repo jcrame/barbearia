@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from config import Config
 
@@ -10,17 +10,14 @@ def create_app():
     app.config.from_object(Config)
     db.init_app(app)
 
-    from app import models
+    from app import models, auth, agenda
     from app.comandos import registrar_comandos
     registrar_comandos(app)
+    app.register_blueprint(auth.bp)
+    app.register_blueprint(agenda.bp)
 
     @app.route("/")
     def inicio():
-        return "Corte Fino no ar"
-
-    @app.route("/teste-banco")
-    def teste_banco():
-        total = db.session.execute(db.text("SELECT COUNT(*) FROM servicos")).scalar()
-        return f"Conectado ao banco. Serviços cadastrados: {total}"
+        return redirect(url_for("auth.login"))
 
     return app

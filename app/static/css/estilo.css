@@ -1,0 +1,13 @@
+:root{--destaque:#E8A33D;--fundo:#151412;--superficie:#1A1816;--borda:#2E2B27;--texto:#F3EEE6;--suave:#B8B2A7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,sans-serif}
+.centro{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.cartao{width:100%;max-width:440px;padding:36px;background:var(--superficie);border:1px solid var(--borda);border-radius:14px;display:flex;flex-direction:column;gap:18px}
+.etapa{margin:0;font-size:14px;font-weight:600;color:var(--destaque)}
+h1{margin:0;text-transform:uppercase;font-size:40px;line-height:1}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--suave)}
+input{height:50px;padding:0 16px;border:1px solid #3A3631;border-radius:8px;background:var(--superficie);color:var(--texto);font-size:16px}
+button{height:52px;border:0;border-radius:8px;background:var(--destaque);color:#151412;font-size:16px;font-weight:600;cursor:pointer}
+.erro{margin:0;padding:12px 14px;border-radius:8px;background:#3A1D1D;color:#F4B4B4;font-size:15px}
+.pagina{padding:40px 56px}
+a{color:var(--destaque)}

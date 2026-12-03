@@ -10,4 +10,5 @@
 | Decisão do aluno | o tema, o aviso de adiantamento por mensagem pronta, o limite de 12 anos e a mudança do cancelamento para o profissional. |
 | Teste | A IA sugeriu o Python 3.13 por compatibilidade com o AlwaysData; conferi com py -3.13 --version e python --version dentro do venv 
 "Rodei python run.py e abri / e /teste-banco no navegador, que mostraram o texto e a contagem de serviços (0)".
- Rodei flask --app run criar-admin. O SELECT mostrou um hash scrypt e não a senha. A senha curta foi recusada e o e-mail repetido também |
+ Rodei flask --app run criar-admin. O SELECT mostrou um hash scrypt e não a senha. A senha curta foi recusada e o e-mail repetido também.
+ Cinco testes no navegador: acesso sem login, senha errada, e-mail inexistente, login correto e sair|

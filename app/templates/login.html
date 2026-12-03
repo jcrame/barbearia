@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="centro">
+  <form method="post" class="cartao">
+    <p class="etapa">Área do profissional</p>
+    <h1>Entrar</h1>
+    {% for mensagem in get_flashed_messages() %}
+      <p class="erro" role="alert">{{ mensagem }}</p>
+    {% endfor %}
+    <label>E-mail
+      <input type="email" name="email" value="{{ email }}" autocomplete="username" required>
+    </label>
+    <label>Senha
+      <input type="password" name="senha" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Entrar</button>
+  </form>
+</main>
+{% endblock %}
