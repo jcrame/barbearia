@@ -1,4 +1,3 @@
-USE barbearia;
 
 CREATE TABLE clientes (
   id INT AUTO_INCREMENT PRIMARY KEY,
