@@ -6,7 +6,7 @@ from flask import (Blueprint, abort, flash, redirect, render_template,
 from app import db
 from app.adiantamento import proposta
 from app.auth import login_obrigatorio
-from app.models import Agendamento, Profissional
+from app.models import Agendamento, Bloqueio, Profissional
 
 bp = Blueprint("agenda", __name__)
 
@@ -70,6 +70,16 @@ def agenda_do_dia():
                     .filter_by(profissional_id=profissional.id, data=dia)
                     .order_by(Agendamento.hora_inicio).all())
     linhas = [{"a": a, "acoes": acoes_permitidas(a, agora)} for a in agendamentos]
+    resumo = {
+        "atendimentos": sum(1 for a in agendamentos
+                            if a.status in ("agendado", "concluido")),
+        "concluidos": sum(1 for a in agendamentos if a.status == "concluido"),
+        "faltas": sum(1 for a in agendamentos if a.status == "falta"),
+        "cancelados": sum(1 for a in agendamentos if a.status == "cancelado"),
+    }
+    bloqueios = (Bloqueio.query
+                 .filter_by(profissional_id=profissional.id, data=dia)
+                 .order_by(Bloqueio.hora_inicio).all())
     admin = session.get("perfil") == "administrador"
     profissionais = (Profissional.query.filter_by(ativo=True)
                      .order_by(Profissional.nome).all() if admin else [])
@@ -77,7 +87,8 @@ def agenda_do_dia():
         "agenda.html", nome=session["nome"], perfil=session["perfil"],
         profissional=profissional, profissionais=profissionais, dia=dia,
         ontem=dia - timedelta(days=1), amanha=dia + timedelta(days=1),
-        hoje=date.today(), linhas=linhas, rotulos=ROTULOS)
+        hoje=date.today(), linhas=linhas, rotulos=ROTULOS,
+        resumo=resumo, bloqueios=bloqueios)
 
 
 @bp.route("/agendamentos/<int:agendamento_id>/<acao>", methods=["POST"])

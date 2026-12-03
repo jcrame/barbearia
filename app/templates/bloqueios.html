@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block titulo %}Bloquear horário – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="pagina">
+  <a href="{{ url_for('agenda.agenda_do_dia', dia=dia.isoformat(), profissional=profissional.id) }}">← Voltar à agenda</a>
+  <h1>Bloquear horário</h1>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+
+  {% if profissionais %}
+  <form method="get" class="filtros">
+    <label>Barbeiro
+      <select name="profissional" onchange="this.form.submit()">
+        {% for p in profissionais %}
+        <option value="{{ p.id }}" {{ 'selected' if p.id == profissional.id else '' }}>{{ p.nome }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+  {% else %}
+  <p>Barbeiro: <strong>{{ profissional.nome }}</strong></p>
+  {% endif %}
+
+  <div class="duas-colunas">
+    <section>
+      <h2>Bloqueios futuros</h2>
+      {% for b in bloqueios %}
+      <div class="linha">
+        <span class="nome">{{ b.data.strftime('%d/%m/%Y') }}
+          <span class="sub">{{ b.motivo or 'Sem motivo informado' }}</span>
+        </span>
+        <span>{{ b.hora_inicio.strftime('%H:%M') }} às {{ b.hora_fim.strftime('%H:%M') }}</span>
+        <form method="post" action="{{ url_for('bloqueios.remover', bloqueio_id=b.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="secundario">Remover</button>
+        </form>
+      </div>
+      {% else %}
+      <p>Nenhum bloqueio futuro.</p>
+      {% endfor %}
+    </section>
+    <form method="post" class="cartao" action="{{ url_for('bloqueios.salvar') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="profissional" value="{{ profissional.id }}">
+      <h2>Novo bloqueio</h2>
+      <label>Data
+        <input type="date" name="data" value="{{ valores.get('data', dia.isoformat()) }}" min="{{ hoje }}" max="{{ limite }}" required>
+      </label>
+      <label>Início
+        <input type="time" name="hora_inicio" value="{{ valores.get('hora_inicio', '') }}" required>
+      </label>
+      <label>Fim
+        <input type="time" name="hora_fim" value="{{ valores.get('hora_fim', '') }}" required>
+      </label>
+      <label>Motivo (opcional)
+        <input type="text" name="motivo" maxlength="100" value="{{ valores.get('motivo', '') }}">
+      </label>
+      <button type="submit">Salvar bloqueio</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

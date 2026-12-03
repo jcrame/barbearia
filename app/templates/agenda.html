@@ -13,10 +13,11 @@
   {% for mensagem in get_flashed_messages() %}
     <p class="aviso" role="alert">{{ mensagem }}</p>
   {% endfor %}
-    <p>Olá, {{ nome }} ({{ perfil }}).</p>
+  <p>Olá, {{ nome }} ({{ perfil }}).</p>
   <p class="acoes-topo">
     <a class="botao sec peq" href="{{ url_for('reserva.inicio') }}">← Tela inicial</a>
     <a class="botao peq" href="{{ url_for('balcao.pagina', profissional=profissional.id, dia=dia.isoformat()) }}">Novo agendamento (balcão)</a>
+    <a class="botao sec peq" href="{{ url_for('bloqueios.pagina', profissional=profissional.id, dia=dia.isoformat()) }}">Bloquear horário</a>
     {% if perfil == 'administrador' %}
       <a class="botao sec peq" href="{{ url_for('servicos.lista') }}">Cadastros</a>
     {% endif %}
@@ -46,6 +47,22 @@
   </p>
 
   <h2>{{ profissional.nome }} · {{ dia.strftime('%d/%m/%Y') }}</h2>
+  <div class="resumo-dia">
+    <span><strong>{{ resumo.atendimentos }}</strong> atendimentos</span>
+    <span><strong>{{ resumo.concluidos }}</strong> concluídos</span>
+    <span><strong>{{ resumo.faltas }}</strong> faltas</span>
+    <span><strong>{{ resumo.cancelados }}</strong> cancelados</span>
+  </div>
+
+  {% for b in bloqueios %}
+  <div class="linha bloqueio">
+    <span class="hora-agenda">{{ b.hora_inicio.strftime('%H:%M') }}</span>
+    <span class="nome">Bloqueado até {{ b.hora_fim.strftime('%H:%M') }}
+      <span class="sub">{{ b.motivo or 'Sem motivo informado' }}</span>
+    </span>
+  </div>
+  {% endfor %}
+
   {% for linha in linhas %}
   {% set a = linha.a %}
   <div class="linha status-{{ a.status }}">
@@ -61,7 +78,7 @@
     {% if linha.acoes.adiantar %}<a class="botao sec peq" href="{{ url_for('adiantamento.pagina', agendamento_id=a.id) }}">Adiantar próximo</a>{% endif %}
     {% if linha.acoes.remarcar %}<a class="botao sec peq" href="{{ url_for('remarcar.pagina', agendamento_id=a.id) }}">Remarcar</a>{% endif %}
   </div>
-    {% else %}
+  {% else %}
   <p>Nenhum atendimento neste dia.</p>
   {% endfor %}
 </main>

@@ -82,3 +82,7 @@ button.hora{height:46px;background:transparent;color:var(--texto);border:1px sol
 
 .horas-radio{display:flex;flex-wrap:wrap;gap:10px}
 .horas-radio .opcao{flex-direction:row;align-items:center;gap:8px;padding:10px 16px;border:1px solid #3A3631;border-radius:8px}
+
+.resumo-dia{display:flex;gap:24px;flex-wrap:wrap;margin:8px 0 16px;padding:14px 18px;border:1px solid var(--borda);border-radius:10px;background:var(--superficie);color:var(--suave);font-size:15px}
+.resumo-dia strong{color:var(--texto);font-family:Oswald,sans-serif;font-size:20px;font-weight:500}
+.linha.bloqueio{border-style:dashed;color:var(--suave)}
