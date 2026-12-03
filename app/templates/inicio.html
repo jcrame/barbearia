@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="hero">
+  <div class="texto">
+    <p class="etapa">Corte Fino</p>
+    <h1>Bem-vindo à sua barbearia</h1>
+    <p>Escolha o serviço, marque seu horário e chegue só para sentar na cadeira.</p>
+    <a class="botao" href="{{ url_for('reserva.agendar') }}">Agendar horário</a>
+    <a href="{{ url_for('auth.login') }}">Área do profissional</a>
+  </div>
+  <div class="poste" aria-hidden="true"></div>
+</main>
+{% endblock %}

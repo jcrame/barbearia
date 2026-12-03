@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Seus dados – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="publica">
+  <a href="{{ url_for('reserva.horarios', servicos=ids, profissional=pedido.opcao, inicio=pedido.dia.isoformat(), dia=pedido.dia.isoformat()) }}">← Voltar</a>
+  <p class="etapa">Passo 3 de 3</p>
+  <h1>Seus dados</h1>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+  <form method="post" action="{{ url_for('reserva.dados') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for i in ids %}<input type="hidden" name="servicos" value="{{ i }}">{% endfor %}
+    <input type="hidden" name="profissional" value="{{ pedido.opcao }}">
+    <input type="hidden" name="dia" value="{{ pedido.dia.isoformat() }}">
+    <input type="hidden" name="hora" value="{{ pedido.hora.strftime('%H:%M') }}">
+    <div class="duas-colunas">
+      <section class="campos">
+        <label>Nome completo
+          <input type="text" name="nome" maxlength="100" value="{{ valores.get('nome', '') }}" required>
+        </label>
+        <label>WhatsApp com DDD
+          <input type="tel" name="whatsapp" inputmode="numeric" placeholder="(49) 90000-0000" value="{{ valores.get('whatsapp', '') }}" required>
+        </label>
+        <label>Data de nascimento
+          <input type="date" name="data_nascimento" max="{{ hoje }}" value="{{ valores.get('data_nascimento', '') }}" required>
+        </label>
+        <div class="bloco">
+          <span class="etapa">Responsável (obrigatório só para menores de 12 anos)</span>
+          <label>Nome do responsável
+            <input type="text" name="responsavel_nome" maxlength="100" value="{{ valores.get('responsavel_nome', '') }}">
+          </label>
+          <label>WhatsApp do responsável
+            <input type="tel" name="responsavel_whatsapp" inputmode="numeric" placeholder="(49) 90000-0000" value="{{ valores.get('responsavel_whatsapp', '') }}">
+          </label>
+        </div>
+      </section>
+      <aside class="resumo">
+        <h2>Confirme o agendamento</h2>
+        <div class="item"><span>Serviços</span><span>{{ pedido.servicos|map(attribute='nome')|join(', ') }}</span></div>
+        <div class="item"><span>Barbeiro</span><span>{{ profissional }}</span></div>
+        <div class="item"><span>Quando</span><span>{{ pedido.dia.strftime('%d/%m/%Y') }} · {{ pedido.hora.strftime('%H:%M') }}</span></div>
+        <div class="item"><span>Total</span><span>R$ {{ '%.2f'|format(resumo.preco)|replace('.', ',') }}</span></div>
+        <button type="submit">Confirmar agendamento</button>
+      </aside>
+    </div>
+  </form>
+</main>
+{% endblock %}

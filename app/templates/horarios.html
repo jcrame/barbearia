@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Dia e horário – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="publica">
+  <a href="{{ url_for('reserva.agendar', servicos=ids, profissional=opcao) }}">← Voltar</a>
+  <p class="etapa">Passo 2 de 3</p>
+  <h1>Dia e horário</h1>
+  <div class="duas-colunas">
+    <section>
+      <div class="navmes">
+        {% if anterior %}
+          <a href="{{ url_for('reserva.horarios', servicos=ids, profissional=opcao, inicio=anterior.isoformat()) }}">‹ Semana anterior</a>
+        {% else %}<span></span>{% endif %}
+        <strong>{{ mes }}</strong>
+        {% if proximo %}
+          <a href="{{ url_for('reserva.horarios', servicos=ids, profissional=opcao, inicio=proximo.isoformat()) }}">Próxima semana ›</a>
+        {% else %}<span></span>{% endif %}
+      </div>
+      <div class="dias">
+        {% for d in dias %}
+        <a class="dia {{ 'atual' if d.data == dia else '' }}"
+           href="{{ url_for('reserva.horarios', servicos=ids, profissional=opcao, inicio=inicio.isoformat(), dia=d.data.isoformat()) }}">
+          <small>{{ d.rotulo }}</small><strong>{{ d.data.day }}</strong>
+        </a>
+        {% endfor %}
+      </div>
+      <h2>Horários de {{ dia.strftime('%d/%m') }}</h2>
+      <div class="horas">
+        {% for h in livres %}
+        <a class="hora" href="{{ url_for('reserva.dados', servicos=ids, profissional=opcao, dia=dia.isoformat(), hora=h.strftime('%H:%M')) }}">{{ h.strftime('%H:%M') }}</a>
+        {% else %}
+        <p>Sem horários livres neste dia. Escolha outro dia.</p>
+        {% endfor %}
+      </div>
+    </section>
+    <aside class="resumo">
+      <h2>Seu agendamento</h2>
+      <div class="item"><span>Serviços</span><span>{{ servicos|map(attribute='nome')|join(', ') }}</span></div>
+      <div class="item"><span>Barbeiro</span><span>{{ profissional }}</span></div>
+      <div class="item"><span>Duração</span><span>{{ resumo.minutos }} min</span></div>
+      <div class="item"><span>Total</span><span>R$ {{ '%.2f'|format(resumo.preco)|replace('.', ',') }}</span></div>
+    </aside>
+  </div>
+</main>
+{% endblock %}

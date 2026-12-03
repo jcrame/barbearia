@@ -1,4 +1,4 @@
-from flask import Flask, redirect, url_for, flash
+from flask import Flask, redirect, url_for, flash, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect, CSRFError
 from config import Config
@@ -13,9 +13,11 @@ def create_app():
     db.init_app(app)
     csrf.init_app(app)
 
-    from app import models, auth, agenda, servicos, profissionais, disponibilidade
+    from app import (models, auth, agenda, servicos, profissionais,
+                     disponibilidade, reserva)
     from app.comandos import registrar_comandos
     registrar_comandos(app)
+    app.register_blueprint(reserva.bp)
     app.register_blueprint(auth.bp)
     app.register_blueprint(agenda.bp)
     app.register_blueprint(servicos.bp)
@@ -25,10 +27,8 @@ def create_app():
     @app.errorhandler(CSRFError)
     def csrf_invalido(erro):
         flash("Formulário inválido ou expirado. Tente novamente.")
-        return redirect(url_for("auth.login"))
-
-    @app.route("/")
-    def inicio():
+        if request.path.startswith("/agendar"):
+            return redirect(url_for("reserva.agendar"))
         return redirect(url_for("auth.login"))
 
     return app

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Escolha o serviço – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="publica">
+  <a href="{{ url_for('reserva.inicio') }}">← Início</a>
+  <p class="etapa">Passo 1 de 3</p>
+  <h1>Escolha o serviço</h1>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+  <form method="get" action="{{ url_for('reserva.horarios') }}">
+    <div class="duas-colunas">
+      <section>
+        <h2>Serviços</h2>
+        {% for s in servicos %}
+        <label class="escolha">
+          <input type="checkbox" name="servicos" value="{{ s.id }}" {{ 'checked' if s.id in marcados else '' }}>
+          <span class="nome">{{ s.nome }} <span class="sub">· {{ s.duracao_min }} min</span></span>
+          <span class="preco">R$ {{ '%.2f'|format(s.preco)|replace('.', ',') }}</span>
+        </label>
+        {% else %}
+        <p>Nenhum serviço disponível no momento.</p>
+        {% endfor %}
+        <h2>Barbeiro</h2>
+        <label class="escolha">
+          <input type="radio" name="profissional" value="qualquer" {{ 'checked' if opcao == 'qualquer' or not opcao.isdigit() else '' }}>
+          <span class="nome">Qualquer um</span>
+        </label>
+        {% for p in profissionais %}
+        <label class="escolha">
+          <input type="radio" name="profissional" value="{{ p.id }}" {{ 'checked' if opcao == p.id|string else '' }}>
+          <span class="nome">{{ p.nome }}</span>
+        </label>
+        {% endfor %}
+      </section>
+      <aside class="resumo">
+        <h2>Seu agendamento</h2>
+        <p class="dica">Marque um ou mais serviços e escolha o barbeiro. No próximo passo você vê os horários livres.</p>
+        <button type="submit">Continuar</button>
+      </aside>
+    </div>
+  </form>
+</main>
+{% endblock %}

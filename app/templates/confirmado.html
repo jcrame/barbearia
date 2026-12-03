@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Agendamento confirmado – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="publica">
+  <p class="etapa">Tudo certo</p>
+  <h1>Agendamento confirmado</h1>
+  <div class="resumo">
+    <div class="item"><span>Cliente</span><span>{{ agendamento.cliente.nome }}</span></div>
+    <div class="item"><span>Serviços</span><span>{{ nomes }}</span></div>
+    <div class="item"><span>Barbeiro</span><span>{{ agendamento.profissional.nome }}</span></div>
+    <div class="item"><span>Quando</span><span>{{ agendamento.data.strftime('%d/%m/%Y') }} · {{ agendamento.hora_inicio.strftime('%H:%M') }}</span></div>
+    <div class="item"><span>Total</span><span>R$ {{ '%.2f'|format(total)|replace('.', ',') }}</span></div>
+    {% if link %}
+      <a class="botao" href="{{ link }}" target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a>
+    {% endif %}
+    <a class="botao sec" href="{{ url_for('reserva.inicio') }}">Novo agendamento</a>
+  </div>
+</main>
+{% endblock %}

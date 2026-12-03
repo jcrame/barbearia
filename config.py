@@ -14,5 +14,7 @@ class Config:
         f"@{os.getenv('DB_HOST')}/{os.getenv('DB_NAME')}?charset=utf8mb4"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {"isolation_level": "READ COMMITTED"}
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
+    BARBEARIA_WHATSAPP = os.getenv("BARBEARIA_WHATSAPP", "49999387556")
