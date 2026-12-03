@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Adiantar o próximo – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="publica">
+  <a href="{{ url_for('agenda.agenda_do_dia', dia=concluido.data.isoformat(), profissional=concluido.profissional_id) }}">← Voltar à agenda</a>
+  <p class="etapa">Atendimento concluído</p>
+  <h1>Adiantar o próximo?</h1>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+  <div class="duas-colunas">
+    <section>
+      <div class="resumo">
+        <div class="item"><span>Terminou às</span><span>{{ concluido.hora_fim_real.strftime('%H:%M') }}</span></div>
+        <div class="item"><span>Previsto para</span><span>{{ concluido.hora_fim_prevista.strftime('%H:%M') }}</span></div>
+        <div class="item"><span>Tempo ganho para o próximo</span><span>{{ dados.ganho }} min</span></div>
+      </div>
+      <h2>Próximo cliente</h2>
+      <div class="resumo">
+        <div class="item"><span>Cliente</span><span>{{ dados.proximo.cliente.nome }}</span></div>
+        <div class="item"><span>Serviços</span><span>{{ dados.proximo.itens|map(attribute='servico.nome')|join(', ') }}</span></div>
+        <div class="item"><span>Horário atual</span><span>{{ dados.proximo.hora_inicio.strftime('%H:%M') }}</span></div>
+        <div class="item"><span>Novo horário</span><span>{{ dados.novo_inicio.strftime('%H:%M') }}</span></div>
+      </div>
+    </section>
+    <aside class="resumo">
+      <h2>Mensagem para o WhatsApp</h2>
+      <p class="msg">{{ texto }}</p>
+      <div class="acoes-coluna">
+        {% if link %}
+          <a class="botao" href="{{ link }}" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+        {% else %}
+          <p class="dica">Este cliente não tem WhatsApp cadastrado.</p>
+        {% endif %}
+        <h2>Resposta do cliente</h2>
+        <form method="post" action="{{ url_for('adiantamento.aceitar', agendamento_id=concluido.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="proximo" value="{{ dados.proximo.id }}">
+          <button type="submit">Aceitou</button>
+        </form>
+        <a class="botao sec" href="{{ url_for('agenda.agenda_do_dia', dia=concluido.data.isoformat(), profissional=concluido.profissional_id) }}">Recusou ou sem resposta</a>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}

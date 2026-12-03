@@ -4,6 +4,7 @@ from flask import (Blueprint, abort, flash, redirect, render_template,
                    request, session, url_for)
 
 from app import db
+from app.adiantamento import proposta
 from app.auth import login_obrigatorio
 from app.models import Agendamento, Profissional
 
@@ -42,10 +43,15 @@ def profissional_da_tela():
 
 
 def acoes_permitidas(agendamento, agora):
+    nenhuma = {"concluir": False, "falta": False, "cancelar": False,
+               "adiantar": False}
+    if agendamento.status == "concluido":
+        return {**nenhuma, "adiantar": proposta(agendamento) is not None}
     if agendamento.status != "agendado":
-        return {"concluir": False, "falta": False, "cancelar": False}
+        return nenhuma
     inicio = datetime.combine(agendamento.data, agendamento.hora_inicio)
     return {
+        **nenhuma,
         "concluir": agendamento.data == agora.date() and agora >= inicio,
         "falta": agora >= inicio + timedelta(minutes=TOLERANCIA_FALTA_MIN),
         "cancelar": inicio - agora >= timedelta(hours=ANTECEDENCIA_CANCELAR_HORAS),
@@ -98,8 +104,15 @@ def mudar_status(agendamento_id, acao):
     if acao == "concluir":
         agendamento.status = "concluido"
         agendamento.hora_fim_real = agora.time().replace(microsecond=0)
+        db.session.commit()
+        if proposta(agendamento) is not None:
+            flash("Atendimento concluído. Dá para adiantar o próximo cliente.")
+            return redirect(url_for("adiantamento.pagina",
+                                    agendamento_id=agendamento.id))
         flash("Atendimento concluído.")
-    elif acao == "falta":
+        return voltar
+
+    if acao == "falta":
         agendamento.status = "falta"
         flash("Falta registrada.")
     else:

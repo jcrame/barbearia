@@ -52,6 +52,7 @@
     {% if linha.acoes.concluir %}{{ botao(a, 'concluir', 'Concluído') }}{% endif %}
     {% if linha.acoes.falta %}{{ botao(a, 'falta', 'Registrar falta', 'Registrar falta deste cliente?') }}{% endif %}
     {% if linha.acoes.cancelar %}{{ botao(a, 'cancelar', 'Cancelar', 'Cancelar este agendamento?') }}{% endif %}
+        {% if linha.acoes.adiantar %}<a class="botao sec peq" href="{{ url_for('adiantamento.pagina', agendamento_id=a.id) }}">Adiantar próximo</a>{% endif %}
   </div>
   {% else %}
   <p>Nenhum atendimento neste dia.</p>
