@@ -29,3 +29,6 @@ select{height:50px;padding:0 16px;border:1px solid #3A3631;border-radius:8px;bac
 .opcao{flex-direction:row;align-items:center;gap:10px;color:var(--texto);font-size:15px}
 .opcao input{width:18px;height:18px}
 .linha .sub{display:block;font-size:13px;font-weight:400;color:var(--suave)}
+
+.dica{margin:0;font-size:13px;line-height:1.5;color:var(--suave)}
+.pagina h2{margin-top:24px}

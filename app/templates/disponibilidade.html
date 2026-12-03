@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block titulo %}Disponibilidade – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="pagina">
+  <a href="{{ url_for('profissionais.lista') }}">← Voltar aos profissionais</a>
+  <h1>Disponibilidade</h1>
+  <p>{{ profissional.nome }}</p>
+  {% for mensagem in get_flashed_messages() %}
+    <p class="aviso" role="alert">{{ mensagem }}</p>
+  {% endfor %}
+
+  <div class="duas-colunas">
+    <section>
+      <h2>Horário de trabalho</h2>
+      {% for h in horarios %}
+      <div class="linha">
+        <span class="nome">{{ dias[h.dia_semana] }}</span>
+        <span>{{ h.hora_inicio.strftime('%H:%M') }} às {{ h.hora_fim.strftime('%H:%M') }}</span>
+        <form method="post" action="{{ url_for('disponibilidade.remover_horario', horario_id=h.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="secundario">Remover</button>
+        </form>
+      </div>
+      {% else %}
+      <p>Nenhum horário cadastrado. Sem horário de trabalho, não há horários livres para reserva.</p>
+      {% endfor %}
+    </section>
+    <form method="post" class="cartao"
+          action="{{ url_for('disponibilidade.adicionar_horario', profissional_id=profissional.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2>Novo horário</h2>
+      <label>Dia da semana
+        <select name="dia_semana">
+          {% for nome in dias %}
+          <option value="{{ loop.index0 }}">{{ nome }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Início
+        <input type="time" name="hora_inicio" required>
+      </label>
+      <label>Fim
+        <input type="time" name="hora_fim" required>
+      </label>
+      <p class="dica">Para fazer uma pausa, cadastre dois horários no mesmo dia, como 09:00–12:00 e 13:00–18:00.</p>
+      <button type="submit">Salvar horário</button>
+    </form>
+  </div>
+
+  <div class="duas-colunas">
+    <section>
+      <h2>Bloqueios</h2>
+      {% for b in bloqueios %}
+      <div class="linha">
+        <span class="nome">{{ b.data.strftime('%d/%m/%Y') }}
+          <span class="sub">{{ b.motivo or 'Sem motivo informado' }}</span>
+        </span>
+        <span>{{ b.hora_inicio.strftime('%H:%M') }} às {{ b.hora_fim.strftime('%H:%M') }}</span>
+        <form method="post" action="{{ url_for('disponibilidade.remover_bloqueio', bloqueio_id=b.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="secundario">Remover</button>
+        </form>
+      </div>
+      {% else %}
+      <p>Nenhum bloqueio futuro.</p>
+      {% endfor %}
+    </section>
+    <form method="post" class="cartao"
+          action="{{ url_for('disponibilidade.adicionar_bloqueio', profissional_id=profissional.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2>Novo bloqueio</h2>
+      <label>Data
+        <input type="date" name="data" required>
+      </label>
+      <label>Início
+        <input type="time" name="hora_inicio" required>
+      </label>
+      <label>Fim
+        <input type="time" name="hora_fim" required>
+      </label>
+      <label>Motivo (opcional)
+        <input type="text" name="motivo" maxlength="100">
+      </label>
+      <button type="submit">Salvar bloqueio</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

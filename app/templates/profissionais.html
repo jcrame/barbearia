@@ -21,6 +21,7 @@
           <span class="sub">{{ p.servicos|map(attribute='nome')|join(', ') or 'Nenhum serviço' }}</span>
         </span>
         <span>{{ 'Ativo' if p.ativo else 'Inativo' }}</span>
+        <a href="{{ url_for('disponibilidade.pagina', profissional_id=p.id) }}">Disponibilidade</a>
         <a href="{{ url_for('profissionais.editar', profissional_id=p.id) }}">Editar</a>
         <form method="post" action="{{ url_for('profissionais.alternar', profissional_id=p.id) }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

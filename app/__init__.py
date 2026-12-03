@@ -13,13 +13,14 @@ def create_app():
     db.init_app(app)
     csrf.init_app(app)
 
-    from app import models, auth, agenda, servicos, profissionais
+    from app import models, auth, agenda, servicos, profissionais, disponibilidade
     from app.comandos import registrar_comandos
     registrar_comandos(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(agenda.bp)
     app.register_blueprint(servicos.bp)
     app.register_blueprint(profissionais.bp)
+    app.register_blueprint(disponibilidade.bp)
 
     @app.errorhandler(CSRFError)
     def csrf_invalido(erro):
