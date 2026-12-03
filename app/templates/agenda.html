@@ -18,6 +18,7 @@
     <a class="botao sec peq" href="{{ url_for('reserva.inicio') }}">← Tela inicial</a>
     <a class="botao peq" href="{{ url_for('balcao.pagina', profissional=profissional.id, dia=dia.isoformat()) }}">Novo agendamento (balcão)</a>
     <a class="botao sec peq" href="{{ url_for('bloqueios.pagina', profissional=profissional.id, dia=dia.isoformat()) }}">Bloquear horário</a>
+        <a class="botao sec peq" href="{{ url_for('semana.pagina', dia=dia.isoformat(), profissional=profissional.id if perfil == 'administrador' else '') }}">Ver semana</a>
     {% if perfil == 'administrador' %}
       <a class="botao sec peq" href="{{ url_for('servicos.lista') }}">Cadastros</a>
     {% endif %}

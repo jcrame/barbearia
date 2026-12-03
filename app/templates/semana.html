@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titulo %}Semana – Corte Fino{% endblock %}
+{% block conteudo %}
+<main class="pagina">
+  <a href="{{ url_for('agenda.agenda_do_dia', dia=dia.isoformat()) }}">← Voltar à agenda do dia</a>
+  <h1>Semana</h1>
+
+  <form method="get" class="filtros">
+    <input type="hidden" name="dia" value="{{ dia.isoformat() }}">
+    {% if admin %}
+    <label>Barbeiro
+      <select name="profissional" onchange="this.form.submit()">
+        <option value="todos" {{ 'selected' if escolhido == 'todos' else '' }}>Todos</option>
+        {% for p in todos %}
+        <option value="{{ p.id }}" {{ 'selected' if escolhido == p.id|string else '' }}>{{ p.nome }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+  </form>
+
+  <p class="navdia">
+    <a href="{{ url_for('semana.pagina', dia=anterior.isoformat(), profissional=escolhido) }}">‹ Semana anterior</a>
+    <a href="{{ url_for('semana.pagina', dia=hoje.isoformat(), profissional=escolhido) }}">Esta semana</a>
+    <a href="{{ url_for('semana.pagina', dia=proxima.isoformat(), profissional=escolhido) }}">Próxima semana ›</a>
+  </p>
+
+  <div class="tabela-semana">
+    <table>
+      <thead>
+        <tr>
+          <th>Barbeiro</th>
+          {% for d in dias %}
+          <th class="{{ 'hoje' if d == hoje else '' }}">
+            {{ rotulos[loop.index0] }} {{ d.strftime('%d/%m') }}
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in profs %}
+        <tr>
+          <th scope="row">{{ p.nome }}</th>
+          {% for d in dias %}
+          <td class="{{ 'hoje' if d == hoje else '' }}">
+            {% for a in grade[p.id][d] %}
+            <div class="item-semana status-{{ a.status }}">
+              <strong>{{ a.hora_inicio.strftime('%H:%M') }}</strong>
+              {{ a.cliente.nome.split()[0] }}
+              <span class="sub">{{ a.itens|map(attribute='servico.nome')|join(', ') }}</span>
+            </div>
+            {% endfor %}
+            <a class="ver-dia" href="{{ url_for('agenda.agenda_do_dia', dia=d.isoformat(), profissional=p.id) }}">
+              {{ 'Ver dia' if grade[p.id][d] else 'Vazio' }}
+            </a>
+          </td>
+          {% endfor %}
+        </tr>
+        {% else %}
+        <tr><td colspan="8">Nenhum profissional cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+{% endblock %}

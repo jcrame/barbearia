@@ -86,3 +86,15 @@ button.hora{height:46px;background:transparent;color:var(--texto);border:1px sol
 .resumo-dia{display:flex;gap:24px;flex-wrap:wrap;margin:8px 0 16px;padding:14px 18px;border:1px solid var(--borda);border-radius:10px;background:var(--superficie);color:var(--suave);font-size:15px}
 .resumo-dia strong{color:var(--texto);font-family:Oswald,sans-serif;font-size:20px;font-weight:500}
 .linha.bloqueio{border-style:dashed;color:var(--suave)}
+
+.tabela-semana{overflow-x:auto}
+.tabela-semana table{border-collapse:collapse;width:100%;min-width:900px}
+.tabela-semana th,.tabela-semana td{border:1px solid var(--borda);padding:10px;vertical-align:top;text-align:left;font-size:14px}
+.tabela-semana thead th{background:var(--superficie);color:var(--suave)}
+.tabela-semana th.hoje,.tabela-semana td.hoje{background:#201D1A}
+.tabela-semana tbody th{background:var(--superficie);white-space:nowrap}
+.item-semana{margin-bottom:8px;padding:6px 8px;border-radius:6px;background:var(--superficie);line-height:1.4}
+.item-semana .sub{display:block;font-size:12px;color:var(--suave)}
+.item-semana.status-concluido strong{color:#7FD1A8}
+.item-semana.status-falta{opacity:.6}
+.ver-dia{font-size:13px}

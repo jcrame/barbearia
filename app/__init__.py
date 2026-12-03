@@ -15,7 +15,7 @@ def create_app():
 
     from app import (models, auth, agenda, servicos, profissionais,
                      disponibilidade, reserva, adiantamento, remarcar, balcao,
-                     bloqueios)
+                     bloqueios, semana)
     from app.comandos import registrar_comandos
     registrar_comandos(app)
     app.register_blueprint(reserva.bp)
@@ -28,12 +28,13 @@ def create_app():
     app.register_blueprint(remarcar.bp)
     app.register_blueprint(balcao.bp)
     app.register_blueprint(bloqueios.bp)
+    app.register_blueprint(semana.bp)
 
     @app.errorhandler(CSRFError)
     def csrf_invalido(erro):
         flash("Formulário inválido ou expirado. Tente novamente.")
         if request.path.startswith("/agendar"):
             return redirect(url_for("reserva.agendar"))
-        return redirect(url_for("auth.login"))
+        return redirect(url_for("auth.login"))    
 
     return app
